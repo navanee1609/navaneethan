@@ -118,11 +118,10 @@ export const FixedChatIcon = () => {
 
             {/* Modal Dialog Container */}
             <div
-              className={`fixed inset-0 z-[9999] flex p-2.5 sm:p-4 md:p-6 pointer-events-none ${
-                isResumeExpanded
-                  ? 'items-center justify-center'
-                  : 'items-center justify-center md:items-end md:justify-end'
-              }`}
+              className={`fixed inset-0 z-[9999] flex p-2.5 sm:p-4 md:p-6 pointer-events-none ${isResumeExpanded
+                ? 'items-center justify-center'
+                : 'items-center justify-center md:items-end md:justify-end'
+                }`}
             >
               {/* Modal Card */}
               <motion.div
@@ -130,11 +129,10 @@ export const FixedChatIcon = () => {
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="chat-modal-title"
-                className={`relative w-full ${
-                  isResumeExpanded
-                    ? 'max-w-[96vw] md:w-[980px] lg:w-[1080px] h-[90vh] max-h-[820px]'
-                    : 'max-w-[390px] md:w-[380px] max-h-[88vh]'
-                } bg-gray-900 border border-white/20 rounded-3xl shadow-2xl shadow-black/80 flex flex-col overflow-hidden pointer-events-auto transition-all duration-300 ease-out`}
+                className={`relative w-full ${isResumeExpanded
+                  ? 'max-w-[96vw] md:w-[980px] lg:w-[1080px] h-[90vh] max-h-[820px]'
+                  : 'max-w-[390px] md:w-[380px] max-h-[88vh]'
+                  } bg-gray-900 border border-white/20 rounded-3xl shadow-2xl shadow-black/80 flex flex-col overflow-hidden pointer-events-auto transition-all duration-300 ease-out`}
                 initial={{ opacity: 0, scale: 0.95, y: 15 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 15 }}
@@ -162,11 +160,10 @@ export const FixedChatIcon = () => {
 
                 <div className="flex flex-col md:flex-row w-full h-full min-h-0 overflow-hidden">
                   {/* Left Profile Section */}
-                  <div className={`w-full ${
-                    isResumeExpanded
-                      ? 'hidden md:flex md:w-[360px] lg:w-[380px] shrink-0 border-b md:border-b-0 md:border-r border-white/10'
-                      : 'flex'
-                  } p-5 sm:p-6 flex-col gap-4 relative z-10 overflow-y-auto`}>
+                  <div className={`w-full ${isResumeExpanded
+                    ? 'hidden md:flex md:w-[360px] lg:w-[380px] shrink-0 border-b md:border-b-0 md:border-r border-white/10'
+                    : 'flex'
+                    } p-5 sm:p-6 flex-col gap-4 relative z-10 overflow-y-auto`}>
                     {/* Header Row */}
                     <div className="flex flex-col items-start gap-4 mb-2 pr-7">
                       <div className="flex items-start gap-3.5 w-full">
