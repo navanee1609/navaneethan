@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { ChevronDown, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -8,6 +8,7 @@ import nutshellImage from "@/assets/images/nutshellImage.png";
 import faq from "@/assets/images/faq.png";
 import { SectionHeader } from "./SectionHeader";
 import { DiveIntoMyWorldModal } from "@/components/DiveIntoMyWorldModal";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 const nutshellData = [
   {
@@ -40,12 +41,7 @@ export const Nutshell = () => {
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
 
-  useEffect(() => {
-    document.body.style.overflow = isModalOpen ? "hidden" : "auto";
-    return () => {
-      document.body.style.overflow = "auto";
-    };
-  }, [isModalOpen]);
+  useScrollLock(isModalOpen);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -108,7 +104,6 @@ export const Nutshell = () => {
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             fill
             sizes="(max-width: 1024px) 100vw, 66vw"
-            priority
           />
 
           {/* Clean Dark Vignette Overlay */}

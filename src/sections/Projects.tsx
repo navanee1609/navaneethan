@@ -1,8 +1,12 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
+import { FileText, ExternalLink, Layers } from "lucide-react";
 import CheckIcon from "@/assets/icons/check-circle.svg";
 import ArrowUpIcon from "@/assets/icons/arrow-up-right.svg";
 import { SectionHeader } from "./SectionHeader";
-import { Card, AppButton, PillBadge } from "@/components";
+import { Card, AppButton, PillBadge, AppModal } from "@/components";
 import retrorift from "@/assets/images/retrorift.png";
 import cque from "@/assets/images/cque.png";
 import haleon from "@/assets/images/haleon.png";
@@ -113,7 +117,11 @@ const techColors = [
   { style: "bg-amber-500/10 border border-amber-500/25 text-amber-400" },
 ];
 
+type PortfolioProject = (typeof portfolioProjects)[number];
+
 export const ProjectsSection = () => {
+  const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
+
   return (
     <section id="projects" className="pb-16">
       <div className="container">
@@ -142,15 +150,25 @@ export const ProjectsSection = () => {
                     </div>
                   </div>
                   <h3 className="font-serif text-2xl md:mt-5">{project.title}</h3>
-                  <AppButton
-                    href={project.link}
-                    target="_blank"
-                    icon={<ArrowUpIcon className="size-4" />}
-                    fullWidthOnMobile
-                    className="mt-8 h-12 px-6"
-                  >
-                    View Live Site
-                  </AppButton>
+                  <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                    <AppButton
+                      href={project.link}
+                      target="_blank"
+                      icon={<ArrowUpIcon className="size-4" />}
+                      fullWidthOnMobile
+                      className="h-12 px-6"
+                    >
+                      View Live Site
+                    </AppButton>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      className="h-12 px-5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold transition inline-flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <FileText className="w-4 h-4 text-emerald-400" />
+                      <span>Case Study</span>
+                    </button>
+                  </div>
                   <hr className="border-t-2 border-white/5 mt-4 md:mt-5" />
                   <ul className="flex flex-col gap-4 mt-4">
                     {project.results.map((result, index) => (
@@ -184,6 +202,86 @@ export const ProjectsSection = () => {
           ))}
         </div>
       </div>
+
+      {/* Interactive Case Study Modal */}
+      <AppModal
+        isOpen={Boolean(selectedProject)}
+        onClose={() => setSelectedProject(null)}
+        title={selectedProject?.title}
+        badgeText={selectedProject?.company}
+        badgeDate={selectedProject?.year}
+        icon={<Layers className="w-4 h-4 sm:w-5 sm:h-5" />}
+        maxWidthClass="max-w-3xl"
+        headerActions={
+          selectedProject && (
+            <a
+              href={selectedProject.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-400 hover:bg-emerald-300 text-gray-950 text-xs font-bold transition"
+            >
+              <span>Live Site</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          )
+        }
+      >
+        {selectedProject && (
+          <div className="space-y-6">
+            <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-white/10 bg-gray-950">
+              <Image
+                src={selectedProject.image}
+                alt={selectedProject.title}
+                fill
+                className="object-cover object-top"
+                sizes="(max-width: 768px) 100vw, 720px"
+              />
+            </div>
+
+            <div>
+              <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-emerald-400 mb-3">
+                Key Highlights &amp; Impact
+              </h4>
+              <ul className="space-y-3">
+                {selectedProject.results.map((result, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5 text-sm text-white/80 leading-relaxed"
+                  >
+                    <CheckIcon className="size-5 shrink-0 mt-0.5 text-emerald-400" />
+                    <span>{result.title}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-white/50 mb-3">
+                Tech Stack
+              </h4>
+              <div className="flex flex-wrap gap-2">
+                {selectedProject.techStack.map((tech, idx) => (
+                  <PillBadge key={idx} colorIndex={idx}>
+                    {tech}
+                  </PillBadge>
+                ))}
+              </div>
+            </div>
+
+            <div className="sm:hidden pt-2">
+              <a
+                href={selectedProject.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-gray-950 text-sm font-bold transition"
+              >
+                <span>Visit Live Site</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        )}
+      </AppModal>
     </section>
   );
 };

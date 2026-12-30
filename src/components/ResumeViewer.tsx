@@ -144,9 +144,8 @@ export const ResumeViewer: React.FC<ResumeViewerProps> = ({
               <Image
                 src={RESUME_IMAGE}
                 alt="Navaneethan KV Resume"
-                width={3720}
-                height={5264}
-                priority
+                width={1600}
+                height={2264}
                 quality={100}
                 unoptimized
                 className="w-full h-auto block select-none pointer-events-none"

@@ -5,7 +5,7 @@ import Draggable from "react-draggable";
 import { SectionHeader } from "./SectionHeader";
 import {
   SiHtml5,
-  SiCss3,
+  SiCss,
   SiBootstrap,
   SiTailwindcss,
   SiJavascript,
@@ -13,7 +13,6 @@ import {
   SiRedux,
   SiAngular,
   SiNextdotjs,
-  SiVisualstudiocode,
   SiGit,
   SiGithub,
   SiNetlify,
@@ -22,10 +21,11 @@ import {
   SiVercel,
   SiGooglegemini,
 } from "react-icons/si";
+import { VscVscode } from "react-icons/vsc";
 
 const frontEndSkills = [
   { title: "HTML", icon: SiHtml5, color: "#E34F26" },
-  { title: "CSS", icon: SiCss3, color: "#1572B6" },
+  { title: "CSS", icon: SiCss, color: "#1572B6" },
   { title: "Bootstrap", icon: SiBootstrap, color: "#7952B3" },
   { title: "Tailwind", icon: SiTailwindcss, color: "#06B6D4" },
   { title: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
@@ -36,7 +36,7 @@ const frontEndSkills = [
 ];
 
 const tools = [
-  { title: "VS Code", icon: SiVisualstudiocode, color: "#007ACC" },
+  { title: "VS Code", icon: VscVscode, color: "#007ACC" },
   { title: "Git", icon: SiGit, color: "#F05032" },
   { title: "GitHub", icon: SiGithub, color: "#FFFFFF" },
   { title: "Netlify", icon: SiNetlify, color: "#00C7B7" },

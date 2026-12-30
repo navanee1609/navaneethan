@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Inter, Calistoga } from "next/font/google";
 import { twMerge } from "tailwind-merge";
+import { MotionProvider } from "@/components/MotionProvider";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const calistoga = Calistoga({
@@ -11,14 +14,30 @@ const calistoga = Calistoga({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://navaneethan.vercel.app"),
   title: "Navaneethan KV | Associate Software Analyst & Front-End Developer",
   description: "Portfolio of Navaneethan KV — Associate Software Analyst @ Agilysys specializing in Angular, React.js, Next.js, and high-performance front-end architecture.",
   keywords: ["Navaneethan KV", "Front End Developer", "Angular", "React", "Agilysys", "Next.js", "Software Analyst"],
   authors: [{ name: "Navaneethan KV" }],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     title: "Navaneethan KV | Front-End Developer Portfolio",
     description: "Building responsive, performance-driven web apps with Angular, React.js, and modern UI engineering.",
+    url: "https://navaneethan.vercel.app",
+    siteName: "Navaneethan KV Portfolio",
+    locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Navaneethan KV | Front-End Developer Portfolio",
+    description: "Building responsive, performance-driven web apps with Angular, React.js, and modern UI engineering.",
   },
   icons: {
     icon: "/favicon.avif",
@@ -59,7 +78,7 @@ export default function RootLayout({
     <html lang="en">
       <head>
         {/* Ensure favicon is correctly linked */}
-        <link rel="icon" href="/favicon.avif" type="image/png" />
+        <link rel="icon" href="/favicon.avif" type="image/avif" />
         <link rel="apple-touch-icon" href="/favicon.avif" />
         <link rel="manifest" href="/site.webmanifest" />
 
@@ -76,7 +95,9 @@ export default function RootLayout({
           "bg-gray-900 text-white antialiased font-sans"
         )}
       >
-        {children}
+        <MotionProvider>{children}</MotionProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

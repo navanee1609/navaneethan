@@ -89,4 +89,20 @@ html {
   .animate-shake {
     animation: shake 0.6s ease-in-out;
   }
+
+  @keyframes welcome-countdown {
+    from {
+      transform: scaleX(1);
+    }
+    to {
+      transform: scaleX(0);
+    }
+  }
+
+  /* Guarantee no background scrolling whenever a locked modal is in the DOM (including before hydration) */
+  html:has([data-scroll-lock="true"]),
+  html:has([data-scroll-lock="true"]) body {
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+  }
   

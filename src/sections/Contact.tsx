@@ -179,8 +179,6 @@ export const ContactSection = () => {
 
 
   const handleCopyEmail = () => {
-    console.log("Copy email clicked:", emailAddress);
-
     navigator.clipboard.writeText(emailAddress);
     setCopied(true);
 
@@ -194,9 +192,6 @@ export const ContactSection = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-
-    console.log("Contact form submitted");
-
     setIsSending(true);
 
     const form = e.target as HTMLFormElement;
@@ -207,9 +202,7 @@ export const ContactSection = () => {
       body: formData,
     })
       .then((response) => response.json())
-      .then((data) => {
-        console.log("Form submitted successfully:", data);
-
+      .then(() => {
         setIsSuccess(true);
         setIsSending(false);
 

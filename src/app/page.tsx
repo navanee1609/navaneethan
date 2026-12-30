@@ -48,7 +48,7 @@ export default function Home() {
       
       {/* 8. Articles & Publications */}
       <Articles />
-      
+
       {/* 9. Contact Section */}
       <ContactSection />
 

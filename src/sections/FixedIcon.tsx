@@ -8,6 +8,7 @@ import SparkleIcon from "@/assets/icons/star.svg";
 import { PROFILE_IMAGE, RESUME_IMAGE, RESUME_PDF } from "@/constants";
 import { ResumeViewer } from "@/components/ResumeViewer";
 import grainImage from "@/assets/images/grain.jpg";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 export const FixedChatIcon = () => {
   const [isModalOpen, setModalOpen] = useState(false);
@@ -33,22 +34,7 @@ export const FixedChatIcon = () => {
     };
   }, [isModalOpen]);
 
-  useEffect(() => {
-    if (isModalOpen) {
-      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-      document.body.style.overflow = 'hidden';
-      if (scrollbarWidth > 0) {
-        document.body.style.paddingRight = `${scrollbarWidth}px`;
-      }
-    } else {
-      document.body.style.overflow = 'auto';
-      document.body.style.paddingRight = '0px';
-    }
-    return () => {
-      document.body.style.overflow = 'auto';
-      document.body.style.paddingRight = '0px';
-    };
-  }, [isModalOpen]);
+  useScrollLock(isModalOpen);
 
   useEffect(() => {
     if (!isModalOpen) return;
@@ -199,7 +185,6 @@ export const FixedChatIcon = () => {
                               fill
                               className="object-cover object-top"
                               sizes="68px"
-                              priority
                             />
                           </div>
                           {/* Instagram Active Now Dot */}

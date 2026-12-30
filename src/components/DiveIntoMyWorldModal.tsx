@@ -3,12 +3,12 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faTimes } from "@fortawesome/free-solid-svg-icons";
+import { X } from "lucide-react";
 import { FaLinkedin } from "react-icons/fa";
 import { PROFILE_IMAGE, RESUME_IMAGE, RESUME_PDF } from "@/constants";
 import { ResumeViewer } from "./ResumeViewer";
 import grainImage from "@/assets/images/grain.jpg";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 interface DiveIntoMyWorldModalProps {
   isOpen: boolean;
@@ -24,14 +24,10 @@ export const DiveIntoMyWorldModal = ({ isOpen, onClose }: DiveIntoMyWorldModalPr
     onClose();
   };
 
+  useScrollLock(isOpen);
+
   useEffect(() => {
     if (!isOpen) return;
-
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-    document.body.style.overflow = "hidden";
-    if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
-    }
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -42,8 +38,6 @@ export const DiveIntoMyWorldModal = ({ isOpen, onClose }: DiveIntoMyWorldModalPr
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = "auto";
-      document.body.style.paddingRight = "0px";
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, onClose]);
@@ -87,7 +81,7 @@ export const DiveIntoMyWorldModal = ({ isOpen, onClose }: DiveIntoMyWorldModalPr
               onClick={handleClose}
               aria-label="Close modal"
             >
-              <FontAwesomeIcon icon={faTimes} className="text-sm" />
+              <X className="w-4 h-4" />
             </button>
 
             <AnimatePresence mode="wait">
@@ -114,7 +108,6 @@ export const DiveIntoMyWorldModal = ({ isOpen, onClose }: DiveIntoMyWorldModalPr
                           fill
                           className="object-cover object-top"
                           sizes="64px"
-                          priority
                         />
                       </div>
                       {/* Instagram Active Now Dot */}

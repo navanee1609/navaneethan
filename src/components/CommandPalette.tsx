@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useScrollLock } from "@/hooks/useScrollLock";
 import {
   Search,
   Home,
@@ -235,12 +236,12 @@ export const CommandPalette = () => {
   }, [isOpen]);
 
   // Lock scroll when modal is active
+  useScrollLock(isOpen);
+
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = "hidden";
       setTimeout(() => inputRef.current?.focus(), 50);
     } else {
-      document.body.style.overflow = "";
       setSearch("");
       setSelectedIndex(0);
     }

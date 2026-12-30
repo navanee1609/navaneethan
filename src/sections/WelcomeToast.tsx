@@ -1,35 +1,69 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { X, Sparkles, CheckCircle2, ArrowRight, Mail, Zap, Code2, Rocket } from "lucide-react";
 import { NEW_PROFILE_IMAGE } from "@/constants";
 import grainImage from "@/assets/images/grain.jpg";
+import { useScrollLock } from "@/hooks/useScrollLock";
+
+const WELCOME_SESSION_KEY = "welcome_modal_seen";
 
 export const WelcomeToast = () => {
   const [isVisible, setIsVisible] = useState(true);
+  const [isPaused, setIsPaused] = useState(false);
+  const remainingRef = useRef(8000);
+  const lastTickRef = useRef<number | null>(null);
+
+  const markSeen = () => {
+    try {
+      sessionStorage.setItem(WELCOME_SESSION_KEY, "1");
+    } catch {
+      // sessionStorage unavailable (e.g., strict privacy mode)
+    }
+  };
 
   useEffect(() => {
-    // Lock scroll immediately — modal is visible from first render
-    document.body.style.overflow = "hidden";
+    try {
+      if (sessionStorage.getItem(WELCOME_SESSION_KEY) === "1") {
+        setIsVisible(false);
+      }
+    } catch {
+      // sessionStorage unavailable (e.g., strict privacy mode)
+    }
+  }, []);
 
-    // Auto-dismiss after 8 seconds
+  useEffect(() => {
+    if (!isVisible || isPaused) {
+      lastTickRef.current = null;
+      return;
+    }
+
+    lastTickRef.current = Date.now();
     const autoCloseTimer = setTimeout(() => {
+      markSeen();
       setIsVisible(false);
-    }, 8000);
+    }, remainingRef.current);
 
     return () => {
       clearTimeout(autoCloseTimer);
-      document.body.style.overflow = "";
+      if (lastTickRef.current !== null) {
+        remainingRef.current = Math.max(
+          0,
+          remainingRef.current - (Date.now() - lastTickRef.current)
+        );
+      }
     };
-  }, []);
+  }, [isVisible, isPaused]);
 
   const handleDismiss = () => {
+    markSeen();
     setIsVisible(false);
   };
 
   const handleNavigate = (targetId: string) => {
+    markSeen();
     setIsVisible(false);
     setTimeout(() => {
       const element = document.getElementById(targetId);
@@ -39,13 +73,14 @@ export const WelcomeToast = () => {
     }, 150);
   };
 
+  useScrollLock(isVisible);
+
   useEffect(() => {
-    if (!isVisible) {
-      document.body.style.overflow = "";
-    }
+    if (!isVisible) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        markSeen();
         setIsVisible(false);
       }
     };
@@ -60,32 +95,39 @@ export const WelcomeToast = () => {
     <AnimatePresence>
       {isVisible && (
         <>
-          {/* Soft Translucent Backdrop */}
+          {/* Soft Translucent Backdrop — visible from first SSR frame to prevent content flash */}
           <motion.div
-            initial={{ opacity: 0 }}
+            data-scroll-lock="true"
+            initial={false}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="fixed inset-0 z-[9998] bg-black/60 backdrop-blur-md pointer-events-auto"
+            className="fixed inset-0 z-[9998] bg-black/60 backdrop-blur-md pointer-events-auto touch-none overscroll-none"
             onClick={handleDismiss}
           />
 
           {/* Centered Modal Wrapper */}
           <div className="fixed inset-0 pointer-events-none z-[9999] flex items-center justify-center p-4 sm:p-6">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 15 }}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="welcome-modal-title"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              initial={false}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
               transition={{ type: "spring", stiffness: 350, damping: 25 }}
               className="w-full max-w-[460px] relative overflow-hidden rounded-3xl bg-gray-950/90 border border-white/20 shadow-2xl shadow-black/90 text-white p-6 sm:p-8 backdrop-blur-2xl pointer-events-auto"
             >
-              {/* Countdown Progress Bar — shrinks right→left over 8s then modal closes */}
+              {/* Countdown Progress Bar — shrinks right→left over 8s and pauses on hover */}
               <div className="absolute top-0 left-0 right-0 h-[3px] bg-white/10 overflow-hidden">
-                <motion.div
-                  initial={{ scaleX: 1 }}
-                  animate={{ scaleX: 0 }}
-                  transition={{ duration: 8, ease: "linear" }}
-                  style={{ originX: 0 }}
+                <div
+                  style={{
+                    transformOrigin: "left",
+                    animation: "welcome-countdown 8s linear forwards",
+                    animationPlayState: isPaused ? "paused" : "running",
+                  }}
                   className="h-full w-full bg-gradient-to-r from-emerald-400 via-sky-400 to-purple-400"
                 />
               </div>
@@ -136,7 +178,7 @@ export const WelcomeToast = () => {
 
                 {/* Developer Bio */}
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-xl font-bold text-white tracking-tight flex items-center gap-1.5">
+                  <h3 id="welcome-modal-title" className="text-xl font-bold text-white tracking-tight flex items-center gap-1.5">
                     <span>Hi, I&apos;m Navaneethan KV</span>
                     <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
                   </h3>

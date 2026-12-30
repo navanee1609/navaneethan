@@ -7,11 +7,11 @@ import { HeroOrbit } from "@/components/HeroOrbit"; // Importing a custom compon
 import SparkleIcon from "@/assets/icons/sparkle.svg"; // Importing a sparkle icon
 import { PROFILE_IMAGE, RESUME_IMAGE, RESUME_PDF } from "@/constants";
 import { ResumeViewer } from "@/components/ResumeViewer";
-import { faArrowDown, faEye, faTimes } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { ArrowDown, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { useScrollLock } from "@/hooks/useScrollLock";
 // import NavaneethanResume from "../../public/Navaneethan_resume.pdf";
 export const HeroSection = () => {
   // Function to scroll to the contact section
@@ -34,16 +34,7 @@ export const HeroSection = () => {
   }, []);
 
   // Prevent scrolling when modal is open
-  useEffect(() => {
-    if (resumeModalVisible) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
-    return () => {
-      document.body.style.overflow = "auto";
-    };
-  }, [resumeModalVisible]);
+  useScrollLock(resumeModalVisible);
 
   const handleDownload = () => {
     const link = document.createElement("a");
@@ -243,14 +234,14 @@ export const HeroSection = () => {
                                 whileTap={{ scale: 0.95 }}
                                 className="flex items-center gap-2 px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-emerald-300/30 rounded-lg text-xs text-emerald-300 hover:text-emerald-200 transition-all duration-300"
                               >
-                                <FontAwesomeIcon icon={faArrowDown} className="text-[10px]" />
+                                <ArrowDown className="w-3.5 h-3.5" />
                                 <span className="font-medium hidden sm:inline">Download</span>
                               </motion.button>
                               <button
                                 className="w-8 h-8 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white/50 hover:text-white transition-all duration-300 cursor-pointer"
                                 onClick={closeModal}
                               >
-                                <FontAwesomeIcon icon={faTimes} className="text-xs" />
+                                <X className="w-3.5 h-3.5" />
                               </button>
                             </div>
                           </div>

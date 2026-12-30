@@ -1,0 +1,16 @@
+{
+  "name": "Navaneethan KV | Front-End Developer Portfolio",
+  "short_name": "Navaneethan KV",
+  "description": "Portfolio of Navaneethan KV — Associate Software Analyst & Front-End Developer specializing in Angular, React.js, and Next.js.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "/favicon.avif",
+      "sizes": "any",
+      "type": "image/avif"
+    }
+  ]
+}

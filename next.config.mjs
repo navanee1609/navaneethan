@@ -45,13 +45,13 @@ const nextConfig = {
   },
   
   images: {
-    domains: [
-      'www.w3.org',
-      'upload.wikimedia.org',
-      'getbootstrap.com',
-      'd33wubrfki0l68.cloudfront.net',
-      'seeklogo.com',
-      'vitejs.dev',
+    remotePatterns: [
+      { protocol: "https", hostname: "www.w3.org" },
+      { protocol: "https", hostname: "upload.wikimedia.org" },
+      { protocol: "https", hostname: "getbootstrap.com" },
+      { protocol: "https", hostname: "d33wubrfki0l68.cloudfront.net" },
+      { protocol: "https", hostname: "seeklogo.com" },
+      { protocol: "https", hostname: "vitejs.dev" },
     ],
   },
 };

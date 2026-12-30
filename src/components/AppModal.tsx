@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ShieldCheck } from "lucide-react";
 import grainImage from "@/assets/images/grain.jpg";
 import { twMerge } from "tailwind-merge";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 export interface AppModalProps {
   isOpen: boolean;
@@ -38,6 +39,8 @@ export const AppModal = ({
     setIsMounted(true);
   }, []);
 
+  useScrollLock(isOpen);
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -47,17 +50,9 @@ export const AppModal = ({
       }
     };
 
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-    document.body.style.overflow = "hidden";
-    if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
-    }
-
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.body.style.overflow = "auto";
-      document.body.style.paddingRight = "0px";
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, onClose]);

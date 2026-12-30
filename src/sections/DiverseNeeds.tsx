@@ -4,25 +4,17 @@ import Image from "next/image";
 import { ArrowRight, MousePointer2 as LuMousePointer2 } from "lucide-react";
 import { PROFILE_IMAGE } from "@/constants";
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { SectionHeader } from "./SectionHeader";
 import { DiveIntoMyWorldModal } from "@/components/DiveIntoMyWorldModal";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 export default function DiverseNeeds() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
 
-  useEffect(() => {
-    if (isModalOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'auto';
-    }
-    return () => {
-      document.body.style.overflow = 'auto';
-    };
-  }, [isModalOpen]);
+  useScrollLock(isModalOpen);
 
   return (
     <div className="container text-white">
