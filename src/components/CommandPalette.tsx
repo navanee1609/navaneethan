@@ -39,7 +39,17 @@ export const CommandPalette = () => {
   const [search, setSearch] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [copiedText, setCopiedText] = useState<string | null>(null);
+  const [isMac, setIsMac] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setIsMac(
+      typeof navigator !== "undefined" &&
+        /Mac|iPod|iPhone|iPad/i.test(navigator.platform || navigator.userAgent)
+    );
+  }, []);
+
+  const modLabel = isMac ? "⌘" : "⌃";
 
   const emailAddress = "navaneethankv16@gmail.com";
 
@@ -108,7 +118,7 @@ export const CommandPalette = () => {
       title: "Go to AI Workflow",
       category: "Navigation",
       icon: Bot,
-      shortcut: "AI",
+      shortcut: "I",
       perform: () => navigateTo("ai-workflow"),
     },
     {
@@ -134,23 +144,29 @@ export const CommandPalette = () => {
       title: "Copy Email Address",
       category: "Actions",
       icon: Copy,
-      shortcut: "⌘E",
-      perform: () => copyToClipboard(emailAddress, "Email Address"),
+      shortcut: `${modLabel}E`,
+      perform: () => {
+        copyToClipboard(emailAddress, "Email Address");
+        setIsOpen(false);
+      },
     },
     {
       id: "action-copy-phone",
       title: "Copy Phone Number",
       category: "Actions",
       icon: Phone,
-      shortcut: "⌘P",
-      perform: () => copyToClipboard("+91 76390 96688", "Phone Number"),
+      shortcut: `${modLabel}P`,
+      perform: () => {
+        copyToClipboard("+91 76390 96688", "Phone Number");
+        setIsOpen(false);
+      },
     },
     {
       id: "action-download-resume",
       title: "Download Resume PDF",
       category: "Actions",
       icon: Download,
-      shortcut: "⌘D",
+      shortcut: `${modLabel}D`,
       perform: () => {
         setIsOpen(false);
         const link = document.createElement("a");
@@ -213,14 +229,78 @@ export const CommandPalette = () => {
       cmd.category.toLowerCase().includes(search.toLowerCase())
   );
 
-  // Keyboard shortcut listeners
+  // Keyboard shortcut listeners (supports both Windows Ctrl & Mac Cmd)
   useEffect(() => {
+    const navShortcutMap: Record<string, string> = {
+      h: "home",
+      a: "about",
+      p: "projects",
+      t: "timeline",
+      r: "awards",
+      i: "ai-workflow",
+      b: "article",
+      c: "contact",
+    };
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      if (!e.key) return;
+      const key = e.key.toLowerCase();
+      const hasMod = e.metaKey || e.ctrlKey;
+
+      // Global toggle: Ctrl+K (Windows) / Cmd+K (Mac)
+      if (hasMod && key === "k") {
         e.preventDefault();
         setIsOpen((prev) => !prev);
-      } else if (e.key === "Escape" && isOpen) {
+        return;
+      }
+
+      if (!isOpen) return;
+
+      if (key === "escape") {
+        e.preventDefault();
         setIsOpen(false);
+        return;
+      }
+
+      // Action shortcuts while palette is open (prevents browser Print/Bookmark)
+      if (hasMod && !e.shiftKey && !e.altKey) {
+        if (key === "e") {
+          e.preventDefault();
+          copyToClipboard(emailAddress, "Email Address");
+          setIsOpen(false);
+          return;
+        }
+        if (key === "p") {
+          e.preventDefault();
+          copyToClipboard("+91 76390 96688", "Phone Number");
+          setIsOpen(false);
+          return;
+        }
+        if (key === "d") {
+          e.preventDefault();
+          setIsOpen(false);
+          const link = document.createElement("a");
+          link.href = RESUME_PDF;
+          link.setAttribute("download", "Navaneethan_KV_Resume.pdf");
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          return;
+        }
+      }
+
+      // Navigation shortcuts: Alt+<key> always works while open,
+      // or single <key> when search input isn't focused
+      const isTypingInInput =
+        document.activeElement?.tagName === "INPUT" ||
+        document.activeElement?.tagName === "TEXTAREA";
+
+      if (
+        (e.altKey && !hasMod && navShortcutMap[key]) ||
+        (!isTypingInInput && !hasMod && !e.altKey && !e.shiftKey && navShortcutMap[key])
+      ) {
+        e.preventDefault();
+        navigateTo(navShortcutMap[key]);
       }
     };
 
@@ -233,7 +313,7 @@ export const CommandPalette = () => {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("open-command-palette", handleCustomOpen);
     };
-  }, [isOpen]);
+  }, [isOpen, copyToClipboard, navigateTo]);
 
   // Lock scroll when modal is active
   useScrollLock(isOpen);
@@ -286,6 +366,7 @@ export const CommandPalette = () => {
           <>
             {/* Soft Translucent Backdrop */}
             <motion.div
+              data-scroll-lock="true"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -396,6 +477,7 @@ export const CommandPalette = () => {
                   </span>
 
                   <span className="flex items-center gap-2">
+                    <span>Alt+Key Jump</span>
                     <span>↑↓ Navigate</span>
                     <span>↵ Open</span>
                   </span>

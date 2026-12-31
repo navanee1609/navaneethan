@@ -1,21 +1,53 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { FaLinkedin } from 'react-icons/fa';
+import { Rocket } from 'lucide-react';
 import Image from 'next/image';
 import SparkleIcon from "@/assets/icons/star.svg";
-import { PROFILE_IMAGE, RESUME_IMAGE, RESUME_PDF } from "@/constants";
+import { PROFILE_IMAGE, RESUME_PDF } from "@/constants";
 import { ResumeViewer } from "@/components/ResumeViewer";
 import grainImage from "@/assets/images/grain.jpg";
 import { useScrollLock } from "@/hooks/useScrollLock";
+
+const PROGRESS_RADIUS = 19;
+const PROGRESS_CIRCUMFERENCE = 2 * Math.PI * PROGRESS_RADIUS;
 
 export const FixedChatIcon = () => {
   const [isModalOpen, setModalOpen] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
   const [isResumeExpanded, setIsResumeExpanded] = useState(false);
+  const [isPastHero, setIsPastHero] = useState(false);
 
   const modalRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
+
+  useEffect(() => {
+    const checkScroll = () => {
+      const aboutEl = document.getElementById('about');
+      if (aboutEl) {
+        const rect = aboutEl.getBoundingClientRect();
+        setIsPastHero(rect.top <= window.innerHeight * 0.65);
+      } else {
+        setIsPastHero(window.scrollY > window.innerHeight * 0.5);
+      }
+    };
+
+    window.addEventListener('scroll', checkScroll, { passive: true });
+    checkScroll();
+    return () => window.removeEventListener('scroll', checkScroll);
+  }, []);
+
+  const handleBackToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const openModal = () => setModalOpen(true);
   const closeModal = () => {
@@ -93,11 +125,12 @@ export const FixedChatIcon = () => {
             initial={{ opacity: 0, y: 10, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.9 }}
-            className="absolute bottom-20 right-0 bg-gray-900 border border-white/20 rounded-2xl px-3.5 py-2 text-[12px] font-semibold text-white shadow-xl shadow-black/40 flex items-center gap-1.5 whitespace-nowrap z-50 cursor-pointer pointer-events-auto"
+            className={`absolute ${isPastHero ? "bottom-[128px]" : "bottom-20"
+              } right-0 bg-gray-900 border border-white/20 rounded-2xl px-3.5 py-2 text-[12px] font-semibold text-white shadow-xl shadow-black/40 flex items-center gap-1.5 whitespace-nowrap z-50 cursor-pointer pointer-events-auto transition-[bottom] duration-300`}
             onClick={openModal}
             whileHover={{ y: -2 }}
           >
-            <div className="absolute bottom-[-6px] right-6 w-3 h-3 bg-gray-900 border-r border-b border-white/20 rotate-45" />
+            <div className="absolute bottom-[-6px] right-[22px] w-3 h-3 bg-gray-900 border-r border-b border-white/20 rotate-45" />
             <span className="flex h-2 w-2 rounded-full bg-emerald-300 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
             <span>Let&apos;s build something great! 👋</span>
           </motion.div>
@@ -126,6 +159,7 @@ export const FixedChatIcon = () => {
               {/* Modal Card */}
               <motion.div
                 ref={modalRef}
+                data-scroll-lock="true"
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="chat-modal-title"
@@ -178,7 +212,7 @@ export const FixedChatIcon = () => {
                           <div className="relative w-[68px] h-[68px] rounded-full overflow-hidden border-[2.5px] border-gray-800 bg-gray-900 shadow-md">
                             <Image
                               src={PROFILE_IMAGE}
-                              alt="Navaneethan Vetriselvan"
+                              alt="Navaneethan KV"
                               fill
                               className="object-cover object-top"
                               sizes="68px"
@@ -386,41 +420,130 @@ export const FixedChatIcon = () => {
         )}
       </AnimatePresence>
 
-      {/* Floating Trigger Button */}
-      <motion.button
-        onClick={openModal}
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.95 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-        className="relative group cursor-pointer"
-        aria-haspopup="dialog"
-        aria-expanded={isModalOpen}
-        aria-label="Open contact modal"
-      >
-        <div className="absolute -inset-4 rounded-full border border-white/10 group-hover:border-emerald-300/30 transition-all duration-700 animate-[spin_10s_linear_infinite] transform-gpu" style={{ willChange: "transform" }} />
-        <div className="absolute -inset-8 rounded-full border border-sky-400/10 group-hover:border-sky-400/20 transition-all duration-700 animate-[spin_15s_linear_infinite_reverse] transform-gpu" style={{ willChange: "transform" }} />
-        <div className="absolute inset-0 rounded-full bg-emerald-300/20 blur-xl group-hover:bg-emerald-300/30 transition-all duration-500" />
-
-        <div className="relative w-14 h-14 rounded-full bg-gray-800 border border-white/20 shadow-lg shadow-black/40 group-hover:shadow-emerald-300/20 group-hover:border-emerald-300/40 transition-all duration-300 flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-emerald-300/10 to-sky-400/10" />
-          <div
-            className="absolute inset-0 opacity-5"
-            style={{
-              backgroundImage: `url(${grainImage.src})`,
-            }}
-          />
-          <SparkleIcon className="w-6 h-6 text-emerald-300 relative z-10" />
-
-          <motion.div
-            className="absolute inset-1 z-20 pointer-events-none transform-gpu"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-            style={{ willChange: "transform" }}
+      {/* Floating Trigger: Circular AI icon on Hero, combined AI + Back-to-Top pill from About onward */}
+      <AnimatePresence mode="wait" initial={false}>
+        {!isPastHero ? (
+          <motion.button
+            key="hero-chat-btn"
+            onClick={openModal}
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.85 }}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+            className="relative group cursor-pointer"
+            aria-haspopup="dialog"
+            aria-expanded={isModalOpen}
+            aria-label="Open contact modal"
           >
-            <div className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-emerald-300 border-2 border-gray-800 shadow-[0_0_8px_rgba(52,211,153,0.6)]" />
+            <div className="absolute -inset-4 rounded-full border border-white/10 group-hover:border-emerald-300/30 transition-all duration-700 animate-[spin_10s_linear_infinite] transform-gpu" style={{ willChange: "transform" }} />
+            <div className="absolute -inset-8 rounded-full border border-sky-400/10 group-hover:border-sky-400/20 transition-all duration-700 animate-[spin_15s_linear_infinite_reverse] transform-gpu" style={{ willChange: "transform" }} />
+            <div className="absolute inset-0 rounded-full bg-emerald-300/20 blur-xl group-hover:bg-emerald-300/30 transition-all duration-500" />
+
+            <div className="relative w-14 h-14 rounded-full bg-gray-800 border border-white/20 shadow-lg shadow-black/40 group-hover:shadow-emerald-300/20 group-hover:border-emerald-300/40 transition-all duration-300 flex items-center justify-center overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-br from-emerald-300/10 to-sky-400/10" />
+              <div
+                className="absolute inset-0 opacity-5"
+                style={{
+                  backgroundImage: `url(${grainImage.src})`,
+                }}
+              />
+              <SparkleIcon className="w-6 h-6 text-emerald-300 relative z-10" />
+
+              <motion.div
+                className="absolute inset-1 z-20 pointer-events-none transform-gpu"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+                style={{ willChange: "transform" }}
+              >
+                <div className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-emerald-300 border-2 border-gray-800 shadow-[0_0_8px_rgba(52,211,153,0.6)]" />
+              </motion.div>
+            </div>
+          </motion.button>
+        ) : (
+          <motion.div
+            key="scrolled-pill"
+            initial={{ opacity: 0, scale: 0.85, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.85, y: 10 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+            className="flex flex-col items-center gap-1.5 p-1.5 rounded-full bg-gray-900/85 backdrop-blur-xl border border-white/20 shadow-2xl shadow-black/60"
+          >
+            {/* AI / Sparkle Modal Trigger */}
+            <motion.button
+              type="button"
+              onClick={openModal}
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.94 }}
+              aria-haspopup="dialog"
+              aria-expanded={isModalOpen}
+              aria-label="Open contact modal"
+              title="Connect with me"
+              className="relative w-11 h-11 rounded-full bg-gray-800/90 hover:bg-gray-700/90 border border-white/15 hover:border-emerald-300/40 flex items-center justify-center cursor-pointer transition-colors overflow-hidden"
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-emerald-300/10 to-sky-400/10" />
+              <SparkleIcon className="w-5 h-5 text-emerald-300 relative z-10" />
+              <motion.div
+                className="absolute inset-0.5 z-20 pointer-events-none transform-gpu"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+                style={{ willChange: "transform" }}
+              >
+                <div className="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-emerald-300 border-[1.5px] border-gray-900 shadow-[0_0_6px_rgba(52,211,153,0.7)]" />
+              </motion.div>
+            </motion.button>
+
+            <span className="h-px w-6 bg-white/15" aria-hidden="true" />
+
+            {/* Back to Top with Circular Progress Ring */}
+            <motion.button
+              type="button"
+              onClick={handleBackToTop}
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.94 }}
+              aria-label="Scroll back to top"
+              title="Back to top"
+              className="group relative w-11 h-11 rounded-full bg-gray-800/90 hover:bg-gray-700/90 border border-white/10 flex items-center justify-center text-white/80 hover:text-emerald-300 cursor-pointer transition-colors"
+            >
+              <svg
+                className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none"
+                viewBox="0 0 44 44"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="pillBackToTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#34d399" />
+                    <stop offset="100%" stopColor="#38bdf8" />
+                  </linearGradient>
+                </defs>
+                <circle
+                  cx="22"
+                  cy="22"
+                  r={PROGRESS_RADIUS}
+                  fill="none"
+                  stroke="rgba(255,255,255,0.08)"
+                  strokeWidth="2.2"
+                />
+                <motion.circle
+                  cx="22"
+                  cy="22"
+                  r={PROGRESS_RADIUS}
+                  fill="none"
+                  stroke="url(#pillBackToTopGrad)"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  style={{
+                    pathLength: smoothProgress,
+                    strokeDasharray: PROGRESS_CIRCUMFERENCE,
+                  }}
+                />
+              </svg>
+              <Rocket className="w-[17px] h-[17px] relative z-10 -rotate-45 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-110" />
+            </motion.button>
           </motion.div>
-        </div>
-      </motion.button>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

@@ -162,18 +162,19 @@ export const AwardsSection = () => {
                   </div>
 
                   {/* Card Footer Action */}
-                  <div className="pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="pt-5 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <AppButton
                       onClick={() => openModal(award)}
-                      icon={<ArrowRight className="w-4 h-4" />}
+                      icon={<ArrowRight className="w-4 h-4 shrink-0" />}
                       fullWidthOnMobile
+                      className="whitespace-nowrap"
                     >
-                      View Certificate & Media
+                      View Certificate &amp; Media
                     </AppButton>
 
-                    <div className="flex items-center gap-1.5 text-white/40 group-hover:text-white/70 transition-colors justify-end sm:justify-start">
-                      <Sparkles className="w-4 h-4 text-emerald-400" />
-                      <span className="text-[10.5px] font-mono font-bold tracking-wider uppercase">AGILYSYS R&D</span>
+                    <div className="flex items-center gap-1.5 text-white/40 group-hover:text-white/70 transition-colors justify-center md:justify-end shrink-0">
+                      <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <span className="text-[10.5px] font-mono font-bold tracking-wider uppercase whitespace-nowrap">AGILYSYS R&amp;D</span>
                     </div>
                   </div>
                 </Card>

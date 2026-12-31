@@ -3,8 +3,8 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { X, Sparkles, CheckCircle2, ArrowRight, Mail, Zap, Code2, Rocket } from "lucide-react";
-import { NEW_PROFILE_IMAGE } from "@/constants";
+import { X, CheckCircle2, ArrowRight, Mail, Zap, Code2, Rocket } from "lucide-react";
+import { PROFILE_IMAGE } from "@/constants";
 import grainImage from "@/assets/images/grain.jpg";
 import { useScrollLock } from "@/hooks/useScrollLock";
 
@@ -141,57 +141,70 @@ export const WelcomeToast = () => {
               />
 
               {/* Top Header Row: Availability Badge & Close Button */}
-              <div className="relative z-10 flex items-center justify-between gap-2 mb-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold uppercase tracking-wider">
-                  <span className="relative flex h-2 w-2">
+              <div className="relative z-10 flex items-center justify-between gap-2 mb-5">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 text-[10.5px] font-mono font-bold uppercase tracking-[0.12em]">
+                  <span className="relative flex h-1.5 w-1.5">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
                   </span>
-                  <span>Available for Hire 👋</span>
+                  <span>Available for Hire</span>
                 </div>
 
                 <button
+                  type="button"
                   onClick={handleDismiss}
-                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-white/70 hover:text-white flex items-center justify-center transition cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/10 text-white/60 hover:text-white flex items-center justify-center transition cursor-pointer"
                   aria-label="Close welcome modal"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Profile Intro Section */}
-              <div className="relative z-10 flex items-start gap-4 mb-6">
-                {/* Avatar with Active Dot */}
-                <div className="relative shrink-0 select-none">
-                  <div className="w-16 h-16 rounded-full border-2 border-emerald-400/80 shadow-lg shadow-emerald-500/20 overflow-hidden relative bg-gray-800">
-                    <Image
-                      src={NEW_PROFILE_IMAGE}
-                      alt="Navaneethan KV"
-                      fill
-                      className="object-cover object-top"
-                      priority
+              {/* Profile Header */}
+              <div className="relative z-10 mb-5">
+                <div className="flex items-center gap-4">
+                  {/* Avatar with subtle rotating gradient ring */}
+                  <div className="relative shrink-0 select-none">
+                    <motion.div
+                      className="absolute -inset-[2px] rounded-full bg-gradient-to-tr from-emerald-400 via-sky-400 to-emerald-300 transform-gpu"
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+                      style={{ willChange: "transform" }}
                     />
+                    <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-gray-950 overflow-hidden bg-gray-800 shadow-lg">
+                      <Image
+                        src={PROFILE_IMAGE}
+                        alt="Navaneethan KV"
+                        fill
+                        className="object-cover object-top"
+                        sizes="64px"
+                        priority
+                      />
+                    </div>
+                    <span className="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-gray-950 shadow-sm" />
                   </div>
-                  {/* Instagram Active Now Dot */}
-                  <span className="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-emerald-500 border-2 border-gray-950 shadow-sm" />
+
+                  {/* Clean Identity Hierarchy */}
+                  <div className="min-w-0 flex-1">
+                    <h3
+                      id="welcome-modal-title"
+                      className="font-serif text-2xl text-white tracking-tight leading-tight truncate"
+                    >
+                      Navaneethan KV
+                    </h3>
+                    <p className="text-xs font-semibold text-emerald-300 mt-1">
+                      Front-End Developer · Angular &amp; React
+                    </p>
+                    <p className="text-[11.5px] text-white/55 mt-0.5 truncate">
+                      Associate Software Analyst @ <span className="text-white/80 font-medium">Agilysys</span>
+                    </p>
+                  </div>
                 </div>
 
-                {/* Developer Bio */}
-                <div className="min-w-0 flex-1">
-                  <h3 id="welcome-modal-title" className="text-xl font-bold text-white tracking-tight flex items-center gap-1.5">
-                    <span>Hi, I&apos;m Navaneethan KV</span>
-                    <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
-                  </h3>
-                  <p className="text-xs text-emerald-300/90 font-semibold mt-0.5">
-                    Front-End Developer (Angular & React){" "}
-                    <span className="text-white/60 font-normal">
-                      • Associate Software Analyst @ <span className="text-emerald-400 font-semibold">Agilysys</span>
-                    </span>
-                  </p>
-                  <p className="text-xs text-white/75 leading-relaxed font-normal mt-2">
-                    Building fast, scalable web apps with Angular, React & Next.js — from enterprise booking platforms to modern UI systems.
-                  </p>
-                </div>
+                {/* Full-width concise bio for clean wrapping */}
+                <p className="text-xs text-white/70 leading-relaxed mt-4">
+                  Building fast, scalable web apps with Angular, React &amp; Next.js — from enterprise booking platforms to modern UI systems.
+                </p>
               </div>
 
               {/* Key Highlights List Box */}
@@ -246,7 +259,7 @@ export const WelcomeToast = () => {
                 <span className="flex items-center gap-1 text-emerald-400 font-semibold">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Front-End Developer | Chennai
                 </span>
-                <span className="text-white/40 font-bold uppercase tracking-wider">	Open to Remote & Chennai-based Roles</span>
+                <span className="text-white/40 font-bold uppercase tracking-wider">Open to Remote &amp; Chennai-based Roles</span>
               </div>
             </motion.div>
           </div>

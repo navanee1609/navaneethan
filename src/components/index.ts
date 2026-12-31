@@ -9,3 +9,4 @@ export * from "./AppButton";
 export * from "./AppModal";
 export * from "./CommandPalette";
 export * from "./ResumeViewer";
+export * from "./QuickStartMessage";

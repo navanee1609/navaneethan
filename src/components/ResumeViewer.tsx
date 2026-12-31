@@ -4,13 +4,13 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { RESUME_IMAGE, RESUME_PDF } from "@/constants";
 import { ResumeDocument } from "./ResumeDocument";
-import { 
-  FaSearchPlus, 
-  FaSearchMinus, 
-  FaExpand, 
-  FaDownload, 
-  FaExternalLinkAlt, 
-  FaFileAlt, 
+import {
+  FaSearchPlus,
+  FaSearchMinus,
+  FaExpand,
+  FaDownload,
+  FaExternalLinkAlt,
+  FaFileAlt,
   FaImage,
   FaBolt
 } from "react-icons/fa";
@@ -48,11 +48,10 @@ export const ResumeViewer: React.FC<ResumeViewerProps> = ({
             <div className="inline-flex items-center p-0.5 rounded-xl bg-slate-900/90 border border-white/10 shadow-sm shrink-0">
               <button
                 onClick={() => { setViewMode("image"); resetZoom(); }}
-                className={`flex items-center gap-1.5 px-2 sm:px-2.5 md:px-3 py-1 rounded-lg text-[10.5px] sm:text-[11px] md:text-xs font-semibold transition-all duration-200 cursor-pointer ${
-                  viewMode === "image"
-                    ? "bg-gradient-to-r from-emerald-500/20 to-teal-500/20 text-emerald-300 border border-emerald-400/40 shadow-sm"
-                    : "text-slate-400 hover:text-white"
-                }`}
+                className={`flex items-center gap-1.5 px-2 sm:px-2.5 md:px-3 py-1 rounded-lg text-[10.5px] sm:text-[11px] md:text-xs font-semibold transition-all duration-200 cursor-pointer ${viewMode === "image"
+                  ? "bg-gradient-to-r from-emerald-500/20 to-teal-500/20 text-emerald-300 border border-emerald-400/40 shadow-sm"
+                  : "text-slate-400 hover:text-white"
+                  }`}
               >
                 <FaImage className="w-3 h-3 text-emerald-400 shrink-0" />
                 <span>Paper<span className="hidden md:inline"> Resume</span></span>
@@ -60,11 +59,10 @@ export const ResumeViewer: React.FC<ResumeViewerProps> = ({
 
               <button
                 onClick={() => setViewMode("digital")}
-                className={`flex items-center gap-1.5 px-2 sm:px-2.5 md:px-3 py-1 rounded-lg text-[10.5px] sm:text-[11px] md:text-xs font-semibold transition-all duration-200 cursor-pointer ${
-                  viewMode === "digital"
-                    ? "bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 text-cyan-300 border border-cyan-400/40 shadow-sm"
-                    : "text-slate-400 hover:text-white"
-                }`}
+                className={`flex items-center gap-1.5 px-2 sm:px-2.5 md:px-3 py-1 rounded-lg text-[10.5px] sm:text-[11px] md:text-xs font-semibold transition-all duration-200 cursor-pointer ${viewMode === "digital"
+                  ? "bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 text-cyan-300 border border-cyan-400/40 shadow-sm"
+                  : "text-slate-400 hover:text-white"
+                  }`}
               >
                 <FaBolt className="w-3 h-3 text-cyan-400 shrink-0" />
                 <span>Interactive<span className="hidden md:inline"> Resume</span></span>
@@ -133,9 +131,8 @@ export const ResumeViewer: React.FC<ResumeViewerProps> = ({
             <div
               onClick={handleImageClick}
               title={zoomLevel === 1 ? "Tap to Zoom In (160%)" : "Tap to Reset"}
-              className={`relative rounded-xl overflow-hidden shadow-2xl shadow-black/80 border border-slate-300/40 bg-white transition-all duration-300 shrink-0 ${
-                zoomLevel === 1 ? "cursor-zoom-in" : "cursor-zoom-out"
-              }`}
+              className={`relative rounded-xl overflow-hidden shadow-2xl shadow-black/80 border border-slate-300/40 bg-white transition-all duration-300 shrink-0 ${zoomLevel === 1 ? "cursor-zoom-in" : "cursor-zoom-out"
+                }`}
               style={{
                 width: `${Math.round(850 * zoomLevel)}px`,
                 maxWidth: zoomLevel <= 1 ? "100%" : "none",

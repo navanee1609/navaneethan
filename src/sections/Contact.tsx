@@ -22,7 +22,7 @@ import { twMerge } from "tailwind-merge";
 import ArrowUp from "@/assets/icons/arrow-up-right.svg";
 import grainImage from "@/assets/images/grain.jpg";
 import { SectionHeader } from "@/sections/SectionHeader";
-import { AppButton } from "@/components/AppButton";
+import { AppButton, QuickStartMessage } from "@/components";
 
 const contactLinks = [
   {
@@ -290,7 +290,7 @@ export const ContactSection = () => {
 
               <div className="relative z-10 space-y-5">
                 {/* EMAIL */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-emerald-400/40 transition-colors">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-emerald-400/40 transition-colors">
                   <div className="flex items-center gap-3 overflow-hidden">
                     <div className="p-3 bg-emerald-400/10 text-emerald-400 rounded-xl flex-shrink-0">
                       <FaEnvelope className="text-lg" />
@@ -423,7 +423,7 @@ export const ContactSection = () => {
               delay: 0.15,
               ease: "easeOut",
             }}
-            className="lg:col-span-7 relative z-0 pointer-events-none"
+            className="lg:col-span-7 relative z-0 pointer-events-none space-y-6"
           >
             <div className="pointer-events-auto bg-gray-800/90 border border-white/15 rounded-3xl p-6 sm:p-8 backdrop-blur-xl shadow-2xl relative overflow-hidden isolate">
               <div
@@ -630,7 +630,7 @@ export const ContactSection = () => {
                         />
 
                         {/* NAME + EMAIL */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <div>
                             <label className="block text-xs font-medium text-white/70 mb-1.5">
                               Your Name{" "}
@@ -663,7 +663,7 @@ export const ContactSection = () => {
                         </div>
 
                         {/* PHONE + SUBJECT */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <div>
                             <label className="block text-xs font-medium text-white/70 mb-1.5">
                               Phone Number
@@ -729,6 +729,9 @@ export const ContactSection = () => {
                 </AnimatePresence>
               </div>
             </div>
+
+            {/* Quick Start Message Component */}
+            <QuickStartMessage />
           </motion.div>
         </div>
       </div>

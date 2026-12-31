@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { X } from "lucide-react";
+import { X, Command } from "lucide-react";
 import Image from "next/image";
 import logo from "@/assets/images/mobile-logo.png";
 import { HiMenuAlt4 } from "react-icons/hi";
@@ -13,6 +13,14 @@ export const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   // Once set to true, stays true permanently
   const [showContact, setShowContact] = useState(false);
+  const [isMac, setIsMac] = useState(false);
+
+  useEffect(() => {
+    setIsMac(
+      typeof navigator !== "undefined" &&
+      /Mac|iPod|iPhone|iPad/i.test(navigator.platform || navigator.userAgent)
+    );
+  }, []);
 
   useEffect(() => {
     const allSections = ["home", "about", "projects", "contact"];
@@ -155,9 +163,12 @@ export const Header = () => {
         <button
           onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs text-white/90 hover:text-white transition-all cursor-pointer font-mono ml-1 shadow-sm"
-          title="Open Command Palette (Cmd + K)"
+          title={isMac ? "Open Command Palette (⌘K)" : "Open Command Palette (Ctrl+K)"}
         >
-          <span className="text-[11px] text-emerald-300 font-extrabold tracking-wide">⌘K</span>
+          <span className="inline-flex items-center gap-0.5 text-[11px] text-emerald-300 font-extrabold tracking-wide">
+            <Command className="w-3 h-3" />
+            <span>K</span>
+          </span>
         </button>
       </nav>
     </header>

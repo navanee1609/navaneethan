@@ -150,22 +150,22 @@ export const ProjectsSection = () => {
                     </div>
                   </div>
                   <h3 className="font-serif text-2xl md:mt-5">{project.title}</h3>
-                  <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                  <div className="mt-8 flex flex-col md:flex-row gap-3">
                     <AppButton
                       href={project.link}
                       target="_blank"
-                      icon={<ArrowUpIcon className="size-4" />}
+                      icon={<ArrowUpIcon className="size-4 shrink-0" />}
                       fullWidthOnMobile
-                      className="h-12 px-6"
+                      className="h-12 px-6 whitespace-nowrap"
                     >
                       View Live Site
                     </AppButton>
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="h-12 px-5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold transition inline-flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full md:w-auto h-12 px-5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold transition inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
                     >
-                      <FileText className="w-4 h-4 text-emerald-400" />
+                      <FileText className="w-4 h-4 text-emerald-400 shrink-0" />
                       <span>Case Study</span>
                     </button>
                   </div>

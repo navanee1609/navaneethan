@@ -4,20 +4,34 @@
 
 
 @layer base {
-    .nav-item {
-        @apply px-4 py-1.5 rounded-full text-white text-sm font-semibold hover:bg-white/10 hover:text-white transition duration-300
+  .nav-item {
+    @apply px-4 py-1.5 rounded-full text-white text-sm font-semibold hover:bg-white/10 hover:text-white transition duration-300
+  }
+
+  .hero-ring {
+    @apply absolute inset-0 border-2 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-emerald-300/5 shadow-[0_0_80px_inset] shadow-emerald-300/5
+  }
+
+  @layer utilities {
+    /* Match Milestones of Excellence (Awards) & Timeline exact width across all viewports */
+    .container {
+      width: 100%;
+      max-width: calc(64rem + 4rem);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
     }
 
-    .hero-ring{
-        @apply absolute inset-0 border-2 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-emerald-300/5 shadow-[0_0_80px_inset] shadow-emerald-300/5
+    @media (min-width: 375px) {
+      .container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
     }
-
-    @layer utilities{
-        .container{
-            @apply lg:max-w-5xl
-        }
-    }
+  }
 }
+
 html {
   scroll-behavior: smooth;
   /* Offset anchor scrolls so content doesn't land under the fixed header */
@@ -25,6 +39,7 @@ html {
   /* Buttery smooth momentum scrolling on iOS Safari */
   -webkit-overflow-scrolling: touch;
 }
+
 /* Customize global scrollbar */
 ::-webkit-scrollbar {
   width: 5px;
@@ -61,48 +76,56 @@ html {
 .custom-code-scrollbar::-webkit-scrollbar-thumb:hover {
   background: rgba(16, 185, 129, 0.8);
 }
-  /* Ensure the modal's scrollable content is properly styled */
-  .modal-content {
-    max-height: 60vh;  /* Adjust height as needed */
-    overflow-y: auto;  /* Allow scrolling */
-    padding-right: 8px;  /* Add space to avoid the scrollbar overlapping content */
-  }
-  
-  @keyframes shake {
-    0% {
-      transform: translateX(0);
-    }
-    25% {
-      transform: translateX(-4px);
-    }
-    50% {
-      transform: translateX(4px);
-    }
-    75% {
-      transform: translateX(-4px);
-    }
-    100% {
-      transform: translateX(0);
-    }
-  }
-  
-  .animate-shake {
-    animation: shake 0.6s ease-in-out;
+
+/* Ensure the modal's scrollable content is properly styled */
+.modal-content {
+  max-height: 60vh;
+  /* Adjust height as needed */
+  overflow-y: auto;
+  /* Allow scrolling */
+  padding-right: 8px;
+  /* Add space to avoid the scrollbar overlapping content */
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
   }
 
-  @keyframes welcome-countdown {
-    from {
-      transform: scaleX(1);
-    }
-    to {
-      transform: scaleX(0);
-    }
+  25% {
+    transform: translateX(-4px);
   }
 
-  /* Guarantee no background scrolling whenever a locked modal is in the DOM (including before hydration) */
-  html:has([data-scroll-lock="true"]),
-  html:has([data-scroll-lock="true"]) body {
-    overflow: hidden !important;
-    overscroll-behavior: none !important;
+  50% {
+    transform: translateX(4px);
   }
-  
+
+  75% {
+    transform: translateX(-4px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.6s ease-in-out;
+}
+
+@keyframes welcome-countdown {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Guarantee no background scrolling whenever a locked modal is in the DOM (including before hydration) */
+html:has([data-scroll-lock="true"]),
+html:has([data-scroll-lock="true"]) body {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}

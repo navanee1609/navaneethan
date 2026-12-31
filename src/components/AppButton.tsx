@@ -39,7 +39,7 @@ export const AppButton = ({
     ghost: "bg-transparent hover:bg-white/10 text-white/80 hover:text-white shadow-none",
   };
 
-  const widthStyle = fullWidthOnMobile ? "w-full sm:w-auto" : "";
+  const widthStyle = fullWidthOnMobile ? "w-full md:w-auto" : "";
 
   const content = (
     <>

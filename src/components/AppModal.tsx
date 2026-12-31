@@ -63,6 +63,7 @@ export const AppModal = ({
     <AnimatePresence>
       {isOpen && (
         <motion.div
+          data-scroll-lock="true"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

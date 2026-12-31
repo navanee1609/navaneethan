@@ -47,6 +47,7 @@ export const DiveIntoMyWorldModal = ({ isOpen, onClose }: DiveIntoMyWorldModalPr
       {isOpen && (
         <motion.div
           key="dive-into-my-world-modal"
+          data-scroll-lock="true"
           className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-md pointer-events-auto"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -104,7 +105,7 @@ export const DiveIntoMyWorldModal = ({ isOpen, onClose }: DiveIntoMyWorldModalPr
                       <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-gray-900 bg-gray-950">
                         <Image
                           src={PROFILE_IMAGE}
-                          alt="Navaneethan Vetriselvan"
+                          alt="Navaneethan KV"
                           fill
                           className="object-cover object-top"
                           sizes="64px"

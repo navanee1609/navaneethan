@@ -191,7 +191,7 @@ const orbitPills = [
 
 export const MyPersona = () => {
   return (
-    <Card className="relative overflow-hidden h-[420px] sm:h-[380px] col-span-1 md:col-span-3 bg-gray-950/40 backdrop-blur-3xl border border-white/[0.08] rounded-[32px] after:rounded-[32px] p-6 sm:p-8 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+    <Card className="relative overflow-hidden min-h-[380px] h-full col-span-1 md:col-span-3 bg-gray-950/40 backdrop-blur-3xl border border-white/[0.08] rounded-[32px] after:rounded-[32px] p-6 md:p-8 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
 
       {/* Ambient Widget Glows — clipped to card radius */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-[32px]">

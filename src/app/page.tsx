@@ -1,3 +1,4 @@
+import dynamic from "next/dynamic";
 import { AboutSection } from "@/sections/About";
 import { ContactSection } from "@/sections/Contact";
 import { Footer } from "@/sections/Footer";
@@ -9,9 +10,17 @@ import { AiWorkflowSection } from "@/sections/AiWorkflow";
 import { Articles } from "@/sections/Article";
 import { Timeline } from "@/sections/Timeline";
 import { AwardsSection } from "@/sections/Awards";
-import { FixedChatIcon } from "@/sections/FixedIcon";
 import { WelcomeToast } from "@/sections/WelcomeToast";
-import { CommandPalette } from "@/components";
+
+const CommandPalette = dynamic(
+  () => import("@/components/CommandPalette").then((m) => m.CommandPalette),
+  { ssr: false }
+);
+
+const FixedChatIcon = dynamic(
+  () => import("@/sections/FixedIcon").then((m) => m.FixedChatIcon),
+  { ssr: false }
+);
 
 export default function Home() {
   return (
